@@ -35,7 +35,7 @@ class OpenSSLHelper
 
 			ConstantVariables::KEY_PAIR_TYPE_EC => [
 				'private_key_type' => OPENSSL_KEYTYPE_EC,
-				'curve_name' => 'prime256v1',
+				'curve_name' => 'secp384r1',
 			],
 		];
 
@@ -109,12 +109,16 @@ class OpenSSLHelper
 
 		$privateKey = openssl_pkey_get_private($privateKey);
 
+		//P-384 keys sign the CSR with SHA-384, everything else (RSA, P-256) with SHA-256
+		$details = openssl_pkey_get_details($privateKey);
+		$digest = (($details['type'] ?? null) === OPENSSL_KEYTYPE_EC && ($details['ec']['curve_name'] ?? '') === 'secp384r1') ? 'sha384' : 'sha256';
+
 		$csr = openssl_csr_new(
 			$dn,
 			$privateKey,
 			[
 				'config' => $opensslConfigFilePath,
-				'digest_alg' => 'sha256',
+				'digest_alg' => $digest,
 			]
 		);
 
