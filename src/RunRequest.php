@@ -96,7 +96,7 @@ class RunRequest
 			//Software name
 			'software' => 'orangecam-acme2letsencrypt',
 			//Version number
-			'version' => '1.0.11',
+			'version' => '1.0.13',
 		];
 		//Setup the shared HTTP client (pass a config array here for proxy, CA bundle, timeout, etc.)
 		$this->http = new HttpClientService();

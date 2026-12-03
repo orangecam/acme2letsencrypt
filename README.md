@@ -6,7 +6,7 @@ A PHP client for acme protocol (version 2) implementation, used to get let's enc
 
 ## 1. Current Version
 
-The current version is `1.0.11`.
+The current version is `1.0.13`.
 
 ## 2. Prerequisites
 
